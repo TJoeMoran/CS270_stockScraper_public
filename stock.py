@@ -5,7 +5,16 @@
 
 import requests
 from dataclasses import dataclass
+from dataclasses import dataclass
 from bs4 import BeautifulSoup
+from pathlib import Path
+import sys
+
+@dataclass
+class Stock:
+    ticker: str
+    company_name: str
+    price: str
 from pathlib import Path
 import sys
 
