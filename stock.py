@@ -18,7 +18,7 @@ class Stock:
 def scraper():
     URL = "https://finance.yahoo.com/markets/world-indices/"
     headers = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'}
-    # page = requests.get(URL, headers=headers)
+    page = requests.get(URL, headers=headers)
     soup = BeautifulSoup(page.content, "html.parser")
     stock_data_array: Stock = []
     for table_row in soup.find_all("tr"):
@@ -40,4 +40,7 @@ if __name__ == "__main__":
 
     stock_data = scraper()
     for stock in stock_data:
-        print("Stock data: {stock.ticker}, {stock.company_name}, {stock.price}")
+        print(f"Stock data: {stock.ticker} {stock.company_name} ${stock.price}")
+
+    print(sys.argv[0])
+    print(sys.argv[1])
