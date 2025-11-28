@@ -5,7 +5,16 @@
 
 import requests
 from dataclasses import dataclass
+from dataclasses import dataclass
 from bs4 import BeautifulSoup
+from pathlib import Path
+import sys
+
+@dataclass
+class Stock:
+    ticker: str
+    company_name: str
+    price: str
 from pathlib import Path
 import sys
 
@@ -39,8 +48,35 @@ if __name__ == "__main__":
     Path(".finance").mkdir(exist_ok=True)
 
     stock_data = scraper()
-    for stock in stock_data:
-        print(f"Stock data: {stock.ticker} {stock.company_name} ${stock.price}")
+    # for stock in stock_data:
+    #     print(f"Stock data: {stock.ticker} {stock.company_name} ${stock.price}")
 
-    print(sys.argv[0])
-    print(sys.argv[1])
+    sys.argv = ["./stock.py", "gspc", "dji", "rut", "hsi", "fchi"]
+
+    for arg in sys.argv[1:]:
+        arg = arg.upper()
+        for stock in stock_data:
+            if arg == stock.ticker:
+                print(stock.company_name)
+                print(f"The current price is ${stock.price}")
+                current_files = Path(".finance").iterdir()
+                for file in current_files:
+                    if file.name.startswith(arg):
+                        old_file = open(file, mode='r')
+                        old_price = old_file.readline().strip()
+                        old_file.close()
+                        print(f"The old price was ${old_price}")
+                        old_price_num = float(old_price.replace(",", ""))
+                        cur_price_num = float(stock.price.replace(",", ""))
+                        price_diff = cur_price_num - old_price_num
+                        file_info = file.stat()
+                        date_time = datetime.fromtimestamp(file_info.st_mtime)
+                        file_mod_date = date_time.date()
+                        file_mod_time = date_time.time().replace(microsecond=0)
+                        print(f"Price changed by ${price_diff:.2f} since your last check on {file_mod_date} {file_mod_time}\n")
+                        old_path = Path(f".finance/{file.name}")
+                        old_path.unlink()
+                new_name = arg+"_"+str(datetime.now().date())+"_"+str(datetime.now().time().replace(microsecond=0))
+                new_file = open(f".finance/{new_name}", mode='w+')
+                new_file.write(stock.price)
+                new_file.close()
