@@ -8,7 +8,6 @@
 
 import requests
 from dataclasses import dataclass
-from dataclasses import dataclass
 from bs4 import BeautifulSoup
 from pathlib import Path
 import sys
@@ -32,7 +31,7 @@ def scraper():
     """
     page = requests.get(URL, headers=headers)
     soup = BeautifulSoup(page.content, "html.parser")
-    stock_data_array: Stock = []
+    stock_data_array: list[Stock] = []
     for table_row in soup.find_all("tr"):
         ticker = table_row.find("span", class_="symbol")
         company_name = table_row.find("div", title=True)
@@ -112,8 +111,9 @@ if __name__ == "__main__":
                     old_price = getPrice(file)
                     print(f"The old price was ${old_price}")
                     price_diff = getPriceChange(old_price, stock.price)
+                    dir_of_change = "decreased" if price_diff < 0 else "increased"
                     file_mod_date, file_mod_time = getTimeandDate(file)
-                    print(f"Price changed by ${price_diff:.2f} since your last check on {file_mod_date} {file_mod_time}\n")
+                    print(f"Price {dir_of_change} by ${price_diff:.2f} since your last check on {file_mod_date} {file_mod_time}\n")
                     old_path = Path(f".finance/{file.name}")
                     old_path.unlink()                   
                 new_name = arg+"_"+str(datetime.now().date())+"_"+str(datetime.now().time().replace(microsecond=0))
