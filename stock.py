@@ -111,9 +111,12 @@ if __name__ == "__main__":
                     old_price = getPrice(file)
                     print(f"The old price was ${old_price}")
                     price_diff = getPriceChange(old_price, stock.price)
-                    dir_of_change = "decreased" if price_diff < 0 else "increased"
                     file_mod_date, file_mod_time = getTimeandDate(file)
-                    print(f"Price {dir_of_change} by ${price_diff:.2f} since your last check on {file_mod_date} {file_mod_time}\n")
+                    if price_diff == 0:
+                        print(f"Price has not changed since your last check on {file_mod_date} {file_mod_time}\n")
+                    else:
+                        dir_of_change = "decreased" if price_diff < 0 else "increased"
+                        print(f"Price {dir_of_change} by ${price_diff:.2f} since your last check on {file_mod_date} {file_mod_time}\n")
                     old_path = Path(f".finance/{file.name}")
                     old_path.unlink()                   
                 new_name = arg+"_"+str(datetime.now().date())+"_"+str(datetime.now().time().replace(microsecond=0))
