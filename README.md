@@ -8,7 +8,7 @@ At the conclusion of this programming assignment, participants should be able to
 
 ## Prerequisites
 * Understanding of the lessons taught on Python Programming
-* Read [Beautiful Soup: Build a Web Scraper With Python](https://realpython.com/beautiful-soup-web-scraper-python/ )
+* Read [Beautiful Soup: Build a Web Scraper With Python] (https://realpython.com/beautiful-soup-web-scraper-python/ )
 
 
 ## Program Details
